@@ -23,16 +23,12 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" aria-label="LaShanna and Rodney wedding announcement">
       <div class="hero-shell">
         <h1>LaShanna <em>&amp;</em><br>Rodney</h1>
-        <div class="hero-lead">
-          <div class="lead-rule"></div>
-          <p>Our Love. Our Way.</p>
-        </div>
         <div class="hero-date">
           <span>10.10.2027</span>
-          <div class="mini-countdown" id="mini-countdown" aria-label="Countdown to October 10, 2027">
+          <div class="mini-countdown" aria-label="Time remaining until the wedding">
             <div><strong id="count-days">000</strong><small>Days</small></div>
             <div><strong id="count-hours">00</strong><small>Hours</small></div>
             <div><strong id="count-minutes">00</strong><small>Minutes</small></div>
@@ -43,18 +39,19 @@
       </div>
     </section>
 
-    <section class="gallery-band" aria-label="Photo gallery">
-      <div class="gallery gallery-elevated">
-        <div class="gallery-cell">
-          <img src="assets/city-couple.jpg" alt="LaShanna and Rodney together in a colorful city setting">
-        </div>
-        <div class="gallery-cell center">
-          <img src="assets/proposal.jpeg" alt="Rodney proposing to LaShanna as loved ones watch">
-        </div>
-        <div class="gallery-cell pool-photo">
-          <img src="assets/pool-couple.jpeg" alt="LaShanna and Rodney sharing a happy moment in the water">
-        </div>
+    <section class="gallery-band" aria-labelledby="journey-heading">
+      <h2 id="journey-heading" class="gallery-heading">Our Journey</h2>
+      <div class="gallery gallery-elevated" id="gallery" aria-label="Four photographs of LaShanna and Rodney, three shown at a time">
+        <div class="gallery-cell"><img src="assets/city-couple.jpg" alt="LaShanna and Rodney together in a colorful city setting"></div>
+        <div class="gallery-cell"><img src="assets/pool-couple.jpeg" alt="LaShanna and Rodney laughing together in the water"></div>
+        <div class="gallery-cell"><img src="assets/beach-together.jpg" alt="LaShanna and Rodney embracing on a sunny beach"></div>
       </div>
+      <div class="gallery-controls" aria-label="Photo carousel controls">
+        <button type="button" class="gallery-arrow" id="gallery-prev" aria-label="Previous photo">‹</button>
+        <div class="gallery-dots" id="gallery-dots" aria-label="Choose carousel position"></div>
+        <button type="button" class="gallery-arrow" id="gallery-next" aria-label="Next photo">›</button>
+      </div>
+      <p class="gallery-counter" id="gallery-counter" aria-live="off">1 of 4</p>
     </section>
 
     <section class="intro-block">
@@ -79,28 +76,73 @@
 
   <script>
     (function () {
-      const target = new Date('2027-10-10T00:00:00');
-      const ids = {
-        days: document.getElementById('count-days'),
-        hours: document.getElementById('count-hours'),
-        minutes: document.getElementById('count-minutes'),
-        seconds: document.getElementById('count-seconds')
-      };
+      // The celebration begins at midnight in Eastern time (EDT on October 10, 2027).
+      const weddingTime = new Date('2027-10-10T00:00:00-04:00').getTime();
+      const countdownIDs = ['count-days', 'count-hours', 'count-minutes', 'count-seconds'];
       function updateCountdown() {
-        const now = new Date();
-        let diff = target - now;
-        if (diff < 0) diff = 0;
-        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-        const minutes = Math.floor((diff / (1000 * 60)) % 60);
-        const seconds = Math.floor((diff / 1000) % 60);
-        ids.days.textContent = String(days).padStart(3, '0');
-        ids.hours.textContent = String(hours).padStart(2, '0');
-        ids.minutes.textContent = String(minutes).padStart(2, '0');
-        ids.seconds.textContent = String(seconds).padStart(2, '0');
+        const delta = Math.max(0, weddingTime - Date.now());
+        const values = [Math.floor(delta / 86400000), Math.floor(delta / 3600000) % 24, Math.floor(delta / 60000) % 60, Math.floor(delta / 1000) % 60];
+        values.forEach((value, i) => {
+          document.getElementById(countdownIDs[i]).textContent = String(value).padStart(i === 0 ? 3 : 2, '0');
+        });
       }
       updateCountdown();
-      setInterval(updateCountdown, 1000);
+      window.setInterval(updateCountdown, 1000);
+
+      const images = [
+        { src: 'assets/city-couple.jpg', alt: 'LaShanna and Rodney in a colorful city setting' },
+        { src: 'assets/pool-couple.jpeg', alt: 'LaShanna and Rodney in the water together' },
+        { src: 'assets/beach-together.jpg', alt: 'LaShanna and Rodney embracing on a beach', showEntirePhoto: true },
+        { src: 'assets/beach-overhead.jpg', alt: 'LaShanna and Rodney smiling for an overhead beach photograph' }
+      ];
+      images.forEach(photo => { const preload = new Image(); preload.src = photo.src; });
+      const gallery = document.getElementById('gallery');
+      const slots = Array.from(gallery.querySelectorAll('.gallery-cell img'));
+      const dots = document.getElementById('gallery-dots');
+      const counter = document.getElementById('gallery-counter');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let current = 0;
+      let timer = null;
+      let transitionTimer = null;
+      const duration = 3000;
+      function setPhotos(index) {
+        current = (index + images.length) % images.length;
+        slots.forEach((img, i) => {
+          const photo = images[(current + i) % images.length];
+          img.src = photo.src;
+          img.alt = photo.alt;
+          img.classList.toggle('photo-full-view', Boolean(photo.showEntirePhoto));
+          img.classList.remove('changing');
+        });
+        dots.querySelectorAll('button').forEach((btn, i) => btn.setAttribute('aria-current', String(i === current)));
+        counter.textContent = (current + 1) + ' of ' + images.length;
+      }
+      function goTo(index) {
+        window.clearTimeout(transitionTimer);
+        if (reducedMotion) { setPhotos(index); return; }
+        slots.forEach(img => img.classList.add('changing'));
+        transitionTimer = window.setTimeout(() => setPhotos(index), 380);
+      }
+      function stop() { if (timer !== null) { window.clearInterval(timer); timer = null; } }
+      function start() { stop(); if (!reducedMotion && !document.hidden) timer = window.setInterval(() => goTo(current + 1), duration); }
+      images.forEach((photo, i) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'gallery-dot';
+        button.setAttribute('aria-label', 'Show photo set ' + (i + 1));
+        button.addEventListener('click', () => { goTo(i); start(); });
+        dots.appendChild(button);
+      });
+      document.getElementById('gallery-prev').addEventListener('click', () => { goTo(current - 1); start(); });
+      document.getElementById('gallery-next').addEventListener('click', () => { goTo(current + 1); start(); });
+      // Pause while a visitor explores the images, then resume automatically.
+      gallery.addEventListener('mouseenter', stop);
+      gallery.addEventListener('mouseleave', start);
+      gallery.addEventListener('focusin', stop);
+      gallery.addEventListener('focusout', start);
+      document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+      setPhotos(0);
+      start();
     })();
   </script>
 </body>
