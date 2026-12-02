@@ -1,10 +1,9 @@
-LaShanna & Rodney - new editorial wedding website MOCKUP
+LaShanna & Rodney — RESTORED, self-contained site (December 2026)
 
-Open index.html in a browser; navigate to story.html, details.html, registry.html, rsvp.html.
+IMPORTANT: Upload index.html, details.html, story.html, registry.html, rsvp.html, and the COMPLETE assets folder into the ROOT of your GitHub Pages repository. Keep CNAME too.
 
-This is a design preview. No venue/city is stated. Existing original proposal photograph is retained.
-Two photo slots are clearly labeled placeholders. Registry is a placeholder. RSVP is deliberately disabled; it does not submit or collect any information.
+The CSS for each page is now embedded inside that page. NO external stylesheet file is needed. This prevents the unstyled page you saw when the separate CSS file was missing.
 
-When ready to enable RSVP with Formspree, set a valid Formspree action endpoint on the form, remove disabled attributes, give each control an appropriate name, convert the button to type=submit, and provide a success/error experience.
+Website date: October 10, 2027. Auto-rotating gallery: 3 seconds. No images are cropped; full portraits remain visible. The RSVP preview is disabled until a real Formspree endpoint is configured.
 
-Deployment: upload the CONTENTS of this folder to the main branch root of the existing GitHub Pages repository, only after approving the design. CNAME is included for www.breedlove-xx.com.
+If Github asks about overwriting the existing files, replace them. After publishing, force-refresh or use a private tab.
