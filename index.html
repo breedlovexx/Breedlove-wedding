@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#47142e">
   <meta name="description" content="LaShanna and Rodney invite you to celebrate October 10, 2027. Wedding details, their love story, registry and RSVP.">
   <title>Save the Date | LaShanna &amp; Rodney</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="wedding-no-crop-2026.css">
 </head>
 <body>
   <header class="site-header">
@@ -24,6 +24,8 @@
 
   <main>
     <section class="hero" aria-label="LaShanna and Rodney wedding announcement">
+      <img class="hero-photo" src="assets/sunset-proposal-hero-2026.jpg" alt="Rodney proposing to LaShanna at sunset overlooking the pyramids" fetchpriority="high">
+      <div class="hero-shade" aria-hidden="true"></div>
       <div class="hero-shell">
         <h1>LaShanna <em>&amp;</em><br>Rodney</h1>
         <div class="hero-date">
@@ -42,9 +44,9 @@
     <section class="gallery-band" aria-labelledby="journey-heading">
       <h2 id="journey-heading" class="gallery-heading">Our Journey</h2>
       <div class="gallery gallery-elevated" id="gallery" aria-label="Four photographs of LaShanna and Rodney, three shown at a time">
-        <div class="gallery-cell"><img src="assets/city-couple.jpg" alt="LaShanna and Rodney together in a colorful city setting"></div>
-        <div class="gallery-cell"><img src="assets/pool-couple.jpeg" alt="LaShanna and Rodney laughing together in the water"></div>
-        <div class="gallery-cell"><img src="assets/beach-together.jpg" alt="LaShanna and Rodney embracing on a sunny beach"></div>
+        <div class="gallery-cell"><img class="photo-full-view" src="assets/city-couple.jpg" alt="LaShanna and Rodney together in a colorful city setting"></div>
+        <div class="gallery-cell"><img class="photo-full-view" src="assets/pool-couple.jpeg" alt="LaShanna and Rodney laughing together in the water"></div>
+        <div class="gallery-cell"><img class="photo-full-view" src="assets/beach-together.jpg" alt="LaShanna and Rodney embracing on a sunny beach"></div>
       </div>
       <div class="gallery-controls" aria-label="Photo carousel controls">
         <button type="button" class="gallery-arrow" id="gallery-prev" aria-label="Previous photo">‹</button>
@@ -111,7 +113,9 @@
           const photo = images[(current + i) % images.length];
           img.src = photo.src;
           img.alt = photo.alt;
-          img.classList.toggle('photo-full-view', Boolean(photo.showEntirePhoto));
+          img.classList.add('photo-full-view');
+          img.style.objectFit = 'contain';
+          img.style.objectPosition = 'center center';
           img.classList.remove('changing');
         });
         dots.querySelectorAll('button').forEach((btn, i) => btn.setAttribute('aria-current', String(i === current)));
