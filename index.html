@@ -41,7 +41,7 @@
 .mini-countdown small{display:block;color:#ffe7db;text-transform:uppercase;font:600 9px 'DM Sans',sans-serif;letter-spacing:.12em;margin-top:7px}
 .save-mark{color:#fff0e6;font-size:12px;letter-spacing:.25em;text-transform:uppercase}
 .gallery-band{padding:54px 30px 50px;background:var(--cream)}
-.gallery-heading{text-align:center;font:italic 400 clamp(35px,4vw,55px) 'Playfair Display',serif;color:var(--berry);margin:0 0 25px}
+.gallery-heading{text-align:center;font:400 clamp(42px,5vw,72px) 'Great Vibes',cursive;color:var(--berry);margin:0 0 25px;letter-spacing:.01em}
 .gallery.gallery-elevated{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:1200px;margin:auto;transform:none}
 .gallery.gallery-elevated>.gallery-cell{min-width:0;height:390px;display:block;overflow:hidden;position:relative;background:#f0e6d9;border:6px solid #fffdf9;border-radius:10px;box-shadow:0 12px 35px #3a223025;transition:transform .5s,box-shadow .5s}
 .gallery.gallery-elevated>.gallery-cell>img{display:block;width:100%;height:100%;object-fit:contain!important;object-position:center center!important;opacity:1;transform:none!important;transition:opacity .35s}
@@ -77,6 +77,14 @@
   .gallery.gallery-elevated{grid-template-columns:minmax(0,1fr);max-width:420px}
   .gallery.gallery-elevated>.gallery-cell{height:400px;display:none}
   .gallery.gallery-elevated>.gallery-cell:first-child{display:block}
+}
+@media(max-width:600px){
+  .hero .hero-shell{justify-content:flex-end;align-items:center;padding:48px 16px 34px;}
+  .hero h1{font-size:clamp(52px,11.2vw,74px);line-height:1.08;margin:0 0 18px;transform:translateY(-62px);}
+  .hero-date{transform:translateY(-26px);max-width:100%;}
+  .hero-date>span{font-size:32px;margin-bottom:15px;}
+  .save-mark{letter-spacing:.2em;font-size:11px;}
+  .gallery-heading{font-size:clamp(44px,9vw,60px);line-height:1;margin-bottom:20px;}
 }
 @media(prefers-reduced-motion:reduce){.gallery.gallery-elevated>.gallery-cell,.gallery.gallery-elevated>.gallery-cell>img{transition:none!important}}
 
@@ -116,8 +124,8 @@
     </section>
 
     <section class="gallery-band" aria-labelledby="journey-heading">
-      <h2 id="journey-heading" class="gallery-heading">Our Journey</h2>
-      <div class="gallery gallery-elevated" id="gallery" aria-label="Four photographs of LaShanna and Rodney, three shown at a time">
+      <h2 id="journey-heading" class="gallery-heading">Our Love. Our Way.</h2>
+      <div class="gallery gallery-elevated" id="gallery" aria-label="Photographs of LaShanna and Rodney, three shown at a time">
         <div class="gallery-cell"><img class="photo-full-view" src="assets/city-couple.jpg" alt="LaShanna and Rodney together in a colorful city setting"></div>
         <div class="gallery-cell"><img class="photo-full-view" src="assets/pool-couple.jpeg" alt="LaShanna and Rodney laughing together in the water"></div>
         <div class="gallery-cell"><img class="photo-full-view" src="assets/beach-together.jpg" alt="LaShanna and Rodney embracing on a sunny beach"></div>
@@ -127,7 +135,7 @@
         <div class="gallery-dots" id="gallery-dots" aria-label="Choose carousel position"></div>
         <button type="button" class="gallery-arrow" id="gallery-next" aria-label="Next photo">›</button>
       </div>
-      <p class="gallery-counter" id="gallery-counter" aria-live="off">1 of 4</p>
+      <p class="gallery-counter" id="gallery-counter" aria-live="off">1 of 14</p>
     </section>
 
     <section class="intro-block">
@@ -139,15 +147,11 @@
       <a class="action secondary" href="details.html">Wedding details</a>
     </section>
 
-    <section class="quote-bar">
-      <small>The next chapter</small>
-      <p>“Our Love. Our Way.”</p>
-    </section>
   </main>
 
   <footer class="site-footer">
     <div class="footer-name">LaShanna &amp; Rodney</div>
-    <small>Our Love. Our Way. &nbsp; · &nbsp; October 10, 2027</small>
+    <small>October 10, 2027</small>
   </footer>
 
   <script>
@@ -169,9 +173,19 @@
         { src: 'assets/city-couple.jpg', alt: 'LaShanna and Rodney in a colorful city setting' },
         { src: 'assets/pool-couple.jpeg', alt: 'LaShanna and Rodney in the water together' },
         { src: 'assets/beach-together.jpg', alt: 'LaShanna and Rodney embracing on a beach', showEntirePhoto: true },
-        { src: 'assets/beach-overhead.jpg', alt: 'LaShanna and Rodney smiling for an overhead beach photograph' }
+        { src: 'assets/beach-overhead.jpg', alt: 'LaShanna and Rodney smiling for an overhead beach photograph' },
+        { src: 'assets/memories-01.jpg', alt: 'LaShanna and Rodney together — a memory from their years together' },
+        { src: 'assets/memories-02.jpg', alt: 'LaShanna and Rodney together — a memory from their years together' },
+        { src: 'assets/memories-03.jpg', alt: 'LaShanna and Rodney together — a memory from their years together' },
+        { src: 'assets/memories-04.jpg', alt: 'LaShanna and Rodney together — a memory from their years together' },
+        { src: 'assets/memories-05.jpg', alt: 'LaShanna and Rodney together — a memory from their years together' },
+        { src: 'assets/memories-06.jpg', alt: 'LaShanna and Rodney together — a memory from their years together' },
+        { src: 'assets/memories-07.jpg', alt: 'LaShanna and Rodney together — a memory from their years together' },
+        { src: 'assets/memories-08.jpg', alt: 'LaShanna and Rodney together — a memory from their years together' },
+        { src: 'assets/memories-09.jpg', alt: 'LaShanna and Rodney together — a memory from their years together' },
+        { src: 'assets/memories-10.jpg', alt: 'LaShanna and Rodney together — a memory from their years together' }
       ];
-      images.forEach(photo => { const preload = new Image(); preload.src = photo.src; });
+      // Photos load on demand as the carousel advances.
       const gallery = document.getElementById('gallery');
       const slots = Array.from(gallery.querySelectorAll('.gallery-cell img'));
       const dots = document.getElementById('gallery-dots');
